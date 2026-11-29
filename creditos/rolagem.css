@@ -103,3 +103,21 @@ p{
   }
 
 }
+
+/* ===== Responsivo (mobile) ===== */
+@media screen and (max-width: 768px) {
+  h1{
+    font-size: 32px;
+    margin-bottom: 30px;
+  }
+  .botao-voltar{
+    top: 12px;
+    left: 12px;
+    padding: 8px 16px;
+    font-size: 18px;
+  }
+  .video{
+    max-width: 100%;
+    height: auto;
+  }
+}

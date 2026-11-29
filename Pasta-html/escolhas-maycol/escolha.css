@@ -1,15 +1,16 @@
-
+/* Fontes carregadas da web: funcionam em qualquer aparelho, sem precisar estar instaladas */
+@import url('https://fonts.googleapis.com/css2?family=Cherry+Cream+Soda&family=Comic+Neue:wght@400;700&display=swap');
 
 *{
     margin: 0px;
     padding: 0px;
-    font-family: 'Cherry Cream Soda' ;
+    font-family: 'Cherry Cream Soda', 'Comic Neue', cursive;
     
 }
 
 h1{
     color: black;
-    font-family: 'Cherry Cream Soda';
+    font-family: 'Comic Neue', 'Comic Sans MS', cursive;
     font-size: 50px;
     
 }
@@ -46,7 +47,7 @@ h1{
 
     padding: 20px;
 
-    font-family: 'Cherry Cream Soda';
+    font-family: 'Comic Neue', 'Comic Sans MS', cursive;
     border-radius: 10px;
     
     background-color: #b3834f;
@@ -65,12 +66,12 @@ h1{
     margin-right: 20px;
     text-align: end;
     font-size: 10px;
-    font-family: 'Cherry Cream Soda';
+    font-family: 'Cherry Cream Soda', 'Comic Neue', cursive;
     align-items: left;
 }
 .botao-genio {
     padding: 15px 40px;      /* Dá espaço para a palavra respirar */
-    font-family: 'Cherry Cream Soda';  /*Familia da letra */
+    font-family: 'Comic Neue', 'Comic Sans MS', cursive;  /*Familia da letra */
     font-size: 20px;         /* Deixa a palavra grande */
     font-weight: bold;       /* Deixa a letra grossa */
     text-align: center;      /* Garante que a palavra fique no meio */

@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Parabéns — Bizu Quiz</title>
+    <title>Parabéns — Gênio Quiz</title>
 
     <style>
         :root {
@@ -138,12 +138,44 @@
             }
 
         }
+
+        @media(max-width:600px) {
+            body {
+                padding: 16px;
+            }
+            .card {
+                padding: 18px;
+                gap: 20px;
+            }
+            .visual img {
+                border-width: 4px;
+            }
+            h1 {
+                font-size: 28px;
+            }
+            h2 {
+                font-size: 20px;
+            }
+            p {
+                font-size: 17px;
+                line-height: 1.5;
+            }
+            .destaque {
+                font-size: 19px;
+            }
+            .actions {
+                flex-direction: column;
+                width: 100%;
+            }
+            button {
+                width: 100%;
+            }
+        }
     </style>
 
-<link rel="stylesheet" href="../assets/acessibilidade.css">
 </head>
 
-<body class="bizu-result">
+<body>
 
     <div class="card">
 
@@ -156,12 +188,12 @@
 
         <div class="meta">
 
-            <h1>🎉 PARABÉNS! 🎉</h1>
+            <h1>🎉ATÉ QUE ENFIM SEU BOBALHAO!🎉</h1>
 
             <h2>VOCÊ TERMINOU O BIZU QUIZ!</h2>
 
             <p class="destaque">
-                Você concluiu o desafio. Escolha a próxima matéria!
+                Parabéns, sua aberração. Agora vá para o próximo!
             </p>
 
             <div class="actions">
@@ -182,12 +214,23 @@
 
     <script>
 
+        const destinos = {
+            quimica: "../Questoes/quimica/quimica.html",
+            matematica: "../Questoes/matematica/matematica.html",
+            historia: "../Questoes/historia/historia.html",
+            info: "../Questoes/Informatica/info.html",
+            artes: "../Questoes/artes/artes.html",
+            portugues: "../Questoes/Portugu%C3%AAs/portugues.html"
+        };
+
+        // a materia concluida chega pela URL (?materia=quimica); sem ela, volta para a escolha de materias
+        const materia = new URLSearchParams(location.search).get("materia");
+        const destino = Object.prototype.hasOwnProperty.call(destinos, materia)
+            ? destinos[materia]
+            : "../Pasta-html/escolhas-maycol/escolha_materias.html";
+
         document.getElementById("recomecar").onclick = () => {
-
-            const materia = new URLSearchParams(location.search).get("materia");
-            const rotas = {"Informatica": "Informatica/info.html", "Português": "Português/portugues.html", "artes": "artes/artes.html", "historia": "historia/historia.html", "matematica": "matematica/matematica.html", "quimica": "quimica/quimica.html"};
-            location.replace(Object.hasOwn(rotas, materia) ? "../Questoes/" + rotas[materia] : "../Pasta-html/escolhas-maycol/escolha_materias.html");
-
+            location.replace(destino);
         }
 
         document.getElementById("voltar").onclick = () => {
@@ -199,7 +242,28 @@
         
 
     </script>
-<script src="../assets/multimidia.js" data-bizu-multimidia="1" data-track="menu" data-effect="win"></script>
+
+    <audio id="efeito" src="../songs/victory_sJDDywi.mp3"></audio>
+
+    <audio id="musica" src="musica.mp3" loop></audio>
+
+<script>
+
+window.onload = async () => {
+
+    const efeito = document.getElementById("efeito");
+    const musica = document.getElementById("musica");
+
+    await efeito.play();
+
+    efeito.onended = () => {
+        musica.play();
+    }
+
+}
+
+</script>
+
 </body>
 
 </html>

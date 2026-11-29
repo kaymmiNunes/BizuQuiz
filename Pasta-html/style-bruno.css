@@ -1,9 +1,12 @@
+/* Fontes carregadas da web: funcionam em qualquer aparelho, sem precisar estar instaladas */
+@import url('https://fonts.googleapis.com/css2?family=Cherry+Cream+Soda&family=Comic+Neue:wght@400;700&display=swap');
+
 body{
 background-image: url(3689d15f-c5a5-4c92-a630-dc07d13f4433.jpg);
 background-size: 90%; 
 background-position: center;
 background-repeat: no-repeat;
-font-family: 'Cherry Cream Soda', cursive;
+font-family: 'Cherry Cream Soda', 'Comic Neue', cursive;
  min-height: 100vh;
 }
 
