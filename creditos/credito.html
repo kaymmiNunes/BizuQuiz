@@ -69,7 +69,8 @@ Somos extremamente gratos também ao nosso antigo professor Matheus Lima, que se
        src="credvideu.mp4"
        muted
        playsinline
-       loop>
+       loop
+       preload="auto">
       </video>
 
       <button class="botao-voltar" onclick="window.location.href='../Pasta-html/index.html'">Voltar</button>
@@ -97,9 +98,9 @@ const autoScroll = setInterval(() => {
     const alturaPagina = document.documentElement.scrollHeight;
     const posicaoAtual = window.innerHeight + window.pageYOffset;
 
-    if (posicaoAtual >= alturaPagina) {
+    if (posicaoAtual >= alturaPagina - 1) {
         clearInterval(autoScroll);
-        video.play();
+        iniciarVideo();
     }
 
 }, intervalo);
@@ -113,6 +114,38 @@ window.addEventListener("wheel", () => {
     tempoScroll = setTimeout(() => {
         pausado = false;
     }, 1000);
+});
+
+// ===== Vídeo em loop =====
+// Toca (sem som, em loop) assim que aparece na tela, sem depender de a rolagem chegar exatamente ao fim.
+function iniciarVideo() {
+    video.muted = true;          // vídeo mudo: os navegadores permitem tocar sozinho
+    video.loop = true;
+    const tentativa = video.play();
+    if (tentativa && tentativa.catch) tentativa.catch(() => {});
+}
+
+if ("IntersectionObserver" in window) {
+    new IntersectionObserver((entradas) => {
+        entradas.forEach((e) => {
+            if (e.isIntersecting) {
+                iniciarVideo();
+            }
+        });
+    }, { threshold: 0.2 }).observe(video);
+}
+
+// Se o navegador bloqueou (ex.: modo de economia de bateria), tenta de novo no primeiro toque/tecla
+["pointerdown", "touchstart", "keydown"].forEach((evento) => {
+    document.addEventListener(evento, () => {
+        if (video.paused && video.getBoundingClientRect().top < window.innerHeight) iniciarVideo();
+    }, { passive: true });
+});
+
+// Garantia do loop: se algum navegador não reiniciar sozinho, reinicia na mão
+video.addEventListener("ended", () => {
+    video.currentTime = 0;
+    iniciarVideo();
 });
 </script>
  
