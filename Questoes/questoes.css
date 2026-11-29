@@ -1,6 +1,6 @@
 body {
     margin-top: 40px;
-    font-family: 'Cherry Cream Soda', 'Comic Neue';
+    font-family: 'Cherry Cream Soda';
     
     background-position: center;
     background-repeat: no-repeat;
@@ -40,7 +40,7 @@ body {
 
 button {
     font-size: 35px;
-    font-family: cursive;
+    font-family: 'Cherry Cream Soda';
     cursor: pointer;
     background-color: #b3834f;
     box-shadow: inset 0 0 0 4px #8a5a2b;
