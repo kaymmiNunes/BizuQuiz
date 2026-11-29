@@ -1,0 +1,32 @@
+body{
+
+    background-image: url(WhatsApp\ Image\ 2026-06-06\ at\ 13.33.27.jpeg);
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.botao-genio {
+    padding: 15px 40px;      /* Dá espaço para a palavra respirar */
+    font-size: 20px;         /* Deixa a palavra grande */
+    font-weight: bold;       /* Deixa a letra grossa */
+    text-align: center;      /* Garante que a palavra fique no meio */
+    background-color: #b3834f;
+    cursor: pointer;
+    border: 5px solid #6b4a2f;
+    color: white;
+    
+}
+
+/* ===== Responsivo (mobile) ===== */
+@media (max-width: 600px) {
+    /* a imagem do tutorial desce para nao ficar escondida atras do botao Voltar */
+    body {
+        background-position: left 72px;
+    }
+
+    .botao-genio {
+        margin: 4px;
+        padding: 12px 28px;
+        font-size: 18px;
+    }
+}
