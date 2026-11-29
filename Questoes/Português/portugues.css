@@ -16,7 +16,7 @@
     font-size: large;
 
 }body {
-    font-family: 'Cherry Cream Soda', cursive;
+    font-family: 'Cherry Cream Soda';
     text-align: center;
     min-height: 100vh;
     margin: 0;
@@ -54,7 +54,7 @@
 
     padding: 5px;
 
-    font-family: cursive;
+    font-family: 'Cherry Cream Soda';
 
     border-radius: 10px;
 
